@@ -1,0 +1,594 @@
+<!-- ... existing code ... -->
+    /* Lightbox modal animation */
+    #lightboxModal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #lightboxModal.open #lightboxImgWrap {
+      transform: scale(1);
+    }
+
+    /* Micro-interactions & Sticky Bar */
+    .btn-micro {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+    .btn-micro:hover {
+      transform: translateY(-1px);
+    }
+    .btn-micro:active {
+      transform: scale(0.97);
+    }
+
+    #stickyCartBar {
+      transform: translateY(120%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #stickyCartBar.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Bundle Card Selected State */
+    .bundle-card {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bundle-card.selected {
+      border-color: #1F191B;
+      background-color: #FDF0F3;
+      box-shadow: 0 10px 24px rgba(232, 154, 176, 0.2);
+    }
+    .bundle-card .check-circle {
+      transition: all 0.2s ease;
+    }
+    .bundle-card.selected .check-circle {
+      background-color: #1F191B;
+      border-color: #1F191B;
+      color: #ffffff;
+    }
+
+    /* Free Shipping Progress Bar Shimmer */
+    @keyframes progressShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shipping-bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+      background-size: 200% 100%;
+      animation: progressShimmer 2.8s infinite linear;
+    }
+  </style>
+</head>
+<!-- ... existing code ... -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-muted">
+        <a href="#products" class="hover:text-ink transition-colors">المتجر</a>
+        <a href="#bundle" class="hover:text-ink transition-colors">باقتك بخصم 15%</a>
+        <a href="#quiz" class="hover:text-ink transition-colors">اختبار الروتين</a>
+        <a href="#before-after" class="hover:text-ink transition-colors">قبل وبعد</a>
+        <a href="#reviews" class="hover:text-ink transition-colors">آراء العميلات</a>
+      </nav>
+<!-- ... existing code ... -->
+    <nav class="flex flex-col gap-2 py-6 text-base font-bold text-ink">
+      <a href="#products" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">المتجر الرسمي</a>
+      <a href="#bundle" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">كوّني روتينك بخصم 15%</a>
+      <a href="#quiz" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">اختبار الروتين السريع</a>
+      <a href="#before-after" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">قبل وبعد</a>
+      <a href="#features" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">التركيبة المعدنية</a>
+      <a href="#reviews" class="menu-link px-3 py-3 rounded-xl hover:bg-blush-soft transition-colors">آراء العميلات</a>
+    </nav>
+<!-- ... existing code ... -->
+        <!-- Product Gallery Cards Rendered Dynamically by JS -->
+        <div id="productGalleriesContainer" class="space-y-12 sm:space-y-16"></div>
+      </div>
+    </section>
+
+    <!-- 5B. NEW: Build Your Bundle Section (كوني روتينك بخصم 15%) -->
+    <section id="bundle" class="py-14 sm:py-20 bg-white border-t border-line">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-soft border border-blush text-xs font-bold text-blush-deep mb-3">
+            <span>وفر 15% تلقائياً</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">
+            كوّني روتينك بخصم 15%
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-2">
+            اختاري منتجين أو أكثر لتفعيل خصم الباقة الفوري وإضافتها للسلة بضغطة واحدة.
+          </p>
+        </div>
+
+        <div id="bundleCardsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 reveal">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Live Bundle Summary Bar -->
+        <div class="reveal bg-alabaster rounded-3xl border border-line p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div class="text-center sm:text-right">
+            <div class="text-xs font-bold text-muted mb-1">
+              <span id="bundleSelectedCount">3</span> منتجات محددة
+              <span id="bundleDiscountBadge" class="mr-2 inline-block bg-blush-deep text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">خصم 15% مفعّل</span>
+            </div>
+            <div class="flex items-baseline justify-center sm:justify-start gap-2.5">
+              <span id="bundleFinalPrice" class="text-2xl sm:text-3xl font-extrabold text-ink">€31.92</span>
+              <span id="bundleOriginalPrice" class="text-sm text-muted line-through">€37.55</span>
+              <span id="bundleSavingsText" class="text-xs font-bold text-emerald-700">وفرتِ €5.63</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="addBundleBtn"
+            onclick="addBundleToCart()"
+            class="btn-micro w-full sm:w-auto px-8 py-4 rounded-2xl bg-ink text-white font-bold text-sm shadow-lg shadow-ink/15 hover:bg-ink/90 flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l-1 12H7L6 8Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span>أضيفي الباقة للسلة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5C. NEW: Quick Routine Quiz (اختبار الروتين السريع - سؤالين فقط) -->
+    <section id="quiz" class="py-14 sm:py-20 bg-alabaster border-t border-line">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8 reveal">
+          <span class="text-xs font-bold text-blush-deep tracking-widest uppercase">توصية ذكية</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1.5 mb-2">اختبار الروتين السريع</h2>
+          <p class="text-sm sm:text-base text-muted">سؤالان فقط لتكتشفي التشكيلة المثالية من بوردرلاين بيوتي لاحتياجاتك.</p>
+        </div>
+
+        <div class="reveal bg-white rounded-[2rem] border border-line shadow-sm p-6 sm:p-8">
+          <!-- Quiz Step Progress -->
+          <div class="flex items-center justify-between text-xs font-bold text-muted mb-3">
+            <span id="quizStepLabel">السؤال 1 من 2</span>
+            <span id="quizProgressPct">50%</span>
+          </div>
+          <div class="w-full h-1.5 bg-blush-soft rounded-full overflow-hidden mb-6">
+            <div id="quizProgressBar" class="h-full bg-blush-deep transition-all duration-300" style="width: 50%"></div>
+          </div>
+
+          <!-- Quiz Dynamic Body -->
+          <div id="quizBody">
+            <!-- Step 1 -->
+            <div id="quizStep1">
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-5 text-center">ما هو أكثر ما يهمك في روتينك اليومي؟</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onclick="answerQuizStep1('sun')"
+                  class="btn-micro p-4 rounded-2xl border-2 border-line hover:border-blush-deep bg-alabaster text-right flex items-center gap-3"
+                >
+                  <span class="w-10 h-10 rounded-xl bg-white border border-blush text-blush-deep flex items-center justify-center shrink-0 text-lg">☀️</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-ink">حماية عالية من الشمس</div>
+                    <div class="text-xs text-muted">تجديد سريع بدون أثر أبيض</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onclick="answerQuizStep1('glow')"
+                  class="btn-micro p-4 rounded-2xl border-2 border-line hover:border-blush-deep bg-alabaster text-right flex items-center gap-3"
+                >
+                  <span class="w-10 h-10 rounded-xl bg-white border border-blush text-blush-deep flex items-center justify-center shrink-0 text-lg">✨</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-ink">لمعة ناعمة وترطيب شفاه</div>
+                    <div class="text-xs text-muted">إطلالة منتعشة مع SPF يومي</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="quizStep2" class="hidden">
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-5 text-center">هل تفضلين إضافة إكسسوار عملي يكمّل روتينك؟</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onclick="answerQuizStep2('full')"
+                  class="btn-micro p-4 rounded-2xl border-2 border-line hover:border-blush-deep bg-alabaster text-right flex items-center gap-3"
+                >
+                  <span class="w-10 h-10 rounded-xl bg-white border border-blush text-blush-deep flex items-center justify-center shrink-0 text-lg">🎀</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-ink">نعم، أريد الروتين الكامل</div>
+                    <div class="text-xs text-muted">مع ربطة العناية المخملية</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onclick="answerQuizStep2('minimal')"
+                  class="btn-micro p-4 rounded-2xl border-2 border-line hover:border-blush-deep bg-alabaster text-right flex items-center gap-3"
+                >
+                  <span class="w-10 h-10 rounded-xl bg-white border border-blush text-blush-deep flex items-center justify-center shrink-0 text-lg">👜</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-ink">أكتفي بالأساسيات للحقيبة</div>
+                    <div class="text-xs text-muted">خفيف وعملي للتنقل السريع</div>
+                  </div>
+                </button>
+              </div>
+              <button type="button" onclick="resetQuiz()" class="mt-4 text-xs font-bold text-muted hover:text-ink underline block mx-auto">
+                العودة للسؤال الأول
+              </button>
+            </div>
+
+            <!-- Quiz Result -->
+            <div id="quizResult" class="hidden text-center">
+              <div class="inline-flex items-center gap-1.5 bg-blush-soft text-blush-deep text-xs font-extrabold px-3.5 py-1 rounded-full mb-3">
+                <span>التوصية المثالية لك</span>
+              </div>
+              <h3 id="quizResultTitle" class="text-xl sm:text-2xl font-extrabold text-ink mb-2"></h3>
+              <p id="quizResultDesc" class="text-sm text-muted max-w-md mx-auto mb-5"></p>
+              <div id="quizResultThumbs" class="flex items-center justify-center gap-3 mb-6"></div>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  id="quizAddBtn"
+                  class="btn-micro w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-ink text-white font-bold text-sm shadow-lg shadow-ink/15 hover:bg-ink/90"
+                >
+                  أضيفي التوصية للسلة
+                </button>
+                <button
+                  type="button"
+                  onclick="resetQuiz()"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white border border-line text-ink font-bold text-sm hover:border-blush-deep"
+                >
+                  إعادة الاختبار
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Upgraded Mobile-First Before & After Mineral Sunscreen Section -->
+<!-- ... existing code ... -->
+  <!-- 8. Clean Arabic Footer with Newsletter -->
+  <footer class="bg-blush-soft border-t border-blush pt-14 pb-32 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+<!-- ... existing code ... -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 border-t border-line bg-alabaster space-y-3">
+      <!-- Animated Free Shipping Progress Bar inside Cart Drawer -->
+      <div class="bg-white border border-line rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <p id="freeShippingNote" class="font-bold text-muted">شحن مجاني للطلبات فوق €50</p>
+          <span id="shippingPctLabel" class="font-extrabold text-blush-deep">0%</span>
+        </div>
+        <div class="w-full h-2 bg-blush-soft rounded-full overflow-hidden">
+          <div id="freeShippingBar" class="shipping-bar-fill h-full bg-blush-deep rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-muted font-medium">المجموع الفرعي</span>
+        <span id="cartTotal" class="text-lg font-extrabold text-ink">€0.00</span>
+      </div>
+      <button
+        id="checkoutBtn"
+        class="btn-micro w-full bg-ink text-white hover:bg-ink/90 font-bold text-sm py-3.5 rounded-2xl shadow-lg shadow-ink/10"
+      >
+        إتمام الطلب
+      </button>
+    </div>
+  </aside>
+<!-- ... existing code ... -->
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-ink text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none translate-y-[-10px] transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+  >
+    <span class="w-2 h-2 rounded-full bg-blush-deep"></span>
+    <span id="toastMessage">تمت الإضافة إلى السلة</span>
+  </div>
+
+  <!-- NEW: Sticky Bottom Add-to-Cart Bar (Appears when scrolling past hero/products) -->
+  <div
+    id="stickyCartBar"
+    class="fixed bottom-4 left-20 right-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md z-30 bg-white/95 backdrop-blur-md border border-line rounded-2xl shadow-2xl shadow-ink/10 px-3.5 py-2.5 flex items-center justify-between gap-3"
+  >
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img
+        src="https://theborderlinebeauty.com/cdn/shop/files/sunstick-box_1080x.jpg?v=1783508805"
+        onerror="handleImageError(this, 'SPF50', 'F6D6DE', '1F191B')"
+        alt="واقي شمس معدني ستيك SPF 50"
+        class="w-10 h-10 rounded-xl object-cover border border-line shrink-0"
+      />
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold text-ink truncate">واقي شمس ستيك SPF 50</div>
+        <div id="stickyBarPrice" class="text-[11px] font-bold text-blush-deep">€18.90</div>
+      </div>
+    </div>
+    <button
+      type="button"
+      onclick="addToCart('stick')"
+      class="btn-micro shrink-0 bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-ink/90"
+    >
+      أضيفي للسلة
+    </button>
+  </div>
+
+  <!-- Clean, Non-Overlapping Floating Action Buttons -->
+  <a
+<!-- ... existing code ... -->
+    // Active slide index per product gallery
+    const galleryState = { gloss: 0, stick: 0, headband: 0 };
+    let cart = [];
+
+    // Bundle Builder state (all 3 selected by default for instant 15% discount preview)
+    const bundleSelection = new Set(['gloss', 'stick', 'headband']);
+    const BUNDLE_DISCOUNT_RATE = 0.15;
+
+    // Quiz state
+    let quizAnswers = { goal: null, extra: null };
+    let quizRecommendedIds = [];
+
+    // Lightbox state
+    let lightboxProductId = null;
+    let lightboxIndex = 0;
+<!-- ... existing code ... -->
+      document.querySelectorAll('.product-price').forEach((el) => {
+        el.textContent = formatPrice(parseFloat(el.dataset.eur));
+      });
+      document.querySelectorAll('.product-old-price').forEach((el) => {
+        el.textContent = formatPrice(parseFloat(el.dataset.eur));
+      });
+      const stickyBarPrice = document.getElementById('stickyBarPrice');
+      if (stickyBarPrice) stickyBarPrice.textContent = formatPrice(18.90);
+
+      renderBundleBuilder();
+      updateCartUI();
+      showToast(currency === 'EUR' ? 'تم التبديل إلى اليورو (€)' : 'تم التبديل إلى الريال السعودي (ر.س)');
+    });
+
+    // Build Your Bundle Logic
+    function renderBundleBuilder() {
+      const container = document.getElementById('bundleCardsContainer');
+      if (!container) return;
+
+      container.innerHTML = products
+        .map((p) => {
+          const isSelected = bundleSelection.has(p.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleBundleItem('${p.id}')"
+              class="bundle-card ${isSelected ? 'selected' : ''} text-right bg-white rounded-3xl border-2 border-line p-4 flex items-center gap-3.5 focus:outline-none"
+            >
+              <div class="relative w-16 h-16 rounded-2xl overflow-hidden bg-blush-soft border border-line shrink-0">
+                <img
+                  src="${p.images[0].src}"
+                  onerror="handleImageError(this, '${p.id}', 'F6D6DE', '1F191B')"
+                  alt="${p.name}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-ink line-clamp-2 leading-snug">${p.name}</div>
+                <div class="text-xs font-bold text-blush-deep mt-1">${formatPrice(p.priceEur)}</div>
+              </div>
+              <div class="check-circle w-6 h-6 rounded-full border-2 border-line bg-white flex items-center justify-center shrink-0 text-xs font-bold">
+                ${isSelected ? '✓' : ''}
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      updateBundleSummary();
+    }
+
+    function toggleBundleItem(productId) {
+      if (bundleSelection.has(productId)) bundleSelection.delete(productId);
+      else bundleSelection.add(productId);
+      renderBundleBuilder();
+    }
+
+    function updateBundleSummary() {
+      const selectedProducts = products.filter((p) => bundleSelection.has(p.id));
+      const count = selectedProducts.length;
+      const subtotalEur = selectedProducts.reduce((sum, p) => sum + p.priceEur, 0);
+      const qualifies = count >= 2;
+      const discountEur = qualifies ? subtotalEur * BUNDLE_DISCOUNT_RATE : 0;
+      const finalEur = subtotalEur - discountEur;
+
+      const countEl = document.getElementById('bundleSelectedCount');
+      const badgeEl = document.getElementById('bundleDiscountBadge');
+      const finalEl = document.getElementById('bundleFinalPrice');
+      const origEl = document.getElementById('bundleOriginalPrice');
+      const savingsEl = document.getElementById('bundleSavingsText');
+      const btnEl = document.getElementById('addBundleBtn');
+
+      if (countEl) countEl.textContent = count;
+      if (finalEl) finalEl.textContent = formatPrice(finalEur);
+
+      if (badgeEl) {
+        if (qualifies) {
+          badgeEl.textContent = 'خصم 15% مفعّل';
+          badgeEl.className = 'mr-2 inline-block bg-blush-deep text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+        } else {
+          badgeEl.textContent = 'اختاري منتجين للخصم';
+          badgeEl.className = 'mr-2 inline-block bg-line text-muted text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+        }
+      }
+
+      if (origEl) {
+        origEl.textContent = formatPrice(subtotalEur);
+        origEl.classList.toggle('hidden', !qualifies);
+      }
+      if (savingsEl) {
+        savingsEl.textContent = `وفرتِ ${formatPrice(discountEur)}`;
+        savingsEl.classList.toggle('hidden', !qualifies);
+      }
+      if (btnEl) {
+        btnEl.disabled = count === 0;
+        btnEl.classList.toggle('opacity-50', count === 0);
+        btnEl.classList.toggle('pointer-events-none', count === 0);
+      }
+    }
+
+    function addBundleToCart() {
+      const selectedProducts = products.filter((p) => bundleSelection.has(p.id));
+      if (selectedProducts.length === 0) {
+        showToast('اختاري منتجاً واحداً على الأقل');
+        return;
+      }
+      const qualifies = selectedProducts.length >= 2;
+      selectedProducts.forEach((p) => {
+        const unitPrice = qualifies ? Number((p.priceEur * (1 - BUNDLE_DISCOUNT_RATE)).toFixed(2)) : p.priceEur;
+        const existing = cart.find((i) => i.id === p.id);
+        if (existing) {
+          existing.qty += 1;
+          existing.priceEur = unitPrice;
+        } else {
+          cart.push({ id: p.id, name: p.name, priceEur: unitPrice, thumb: p.images[0].src, qty: 1 });
+        }
+      });
+      updateCartUI();
+      showToast(qualifies ? 'تمت إضافة الباقة بخصم 15% إلى السلة 🎉' : 'تمت إضافة المنتج إلى السلة');
+      openCart();
+    }
+
+    // Quick Routine Quiz Logic (2 Steps)
+    function answerQuizStep1(goal) {
+      quizAnswers.goal = goal;
+      document.getElementById('quizStep1').classList.add('hidden');
+      document.getElementById('quizStep2').classList.remove('hidden');
+      document.getElementById('quizStepLabel').textContent = 'السؤال 2 من 2';
+      document.getElementById('quizProgressPct').textContent = '100%';
+      document.getElementById('quizProgressBar').style.width = '100%';
+    }
+
+    function answerQuizStep2(extra) {
+      quizAnswers.extra = extra;
+      document.getElementById('quizStep2').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('quizStepLabel').textContent = 'النتيجة جاهزة';
+
+      if (extra === 'full') {
+        quizRecommendedIds = ['stick', 'gloss', 'headband'];
+        document.getElementById('quizResultTitle').textContent = 'باقة بوردرلاين الكاملة (3 منتجات)';
+        document.getElementById('quizResultDesc').textContent = 'مثالية لإطلالة متكاملة وحماية معدنية ناعمة من الشمس طوال اليوم مع خصم 15%!';
+      } else if (quizAnswers.goal === 'sun') {
+        quizRecommendedIds = ['stick', 'gloss'];
+        document.getElementById('quizResultTitle').textContent = 'ثنائي الحماية والترطيب السريع';
+        document.getElementById('quizResultDesc').textContent = 'واقي شمس ستيك SPF 50 مع قلوس الحورية SPF 15 — خفيفا الحمل ومثاليان للحقيبة.';
+      } else {
+        quizRecommendedIds = ['gloss', 'headband'];
+        document.getElementById('quizResultTitle').textContent = 'ثنائي الإشراقة والنعومة';
+        document.getElementById('quizResultDesc').textContent = 'قلوس Saudi Siren SPF 15 لترطيب ولمعة طبيعية مع ربطة العناية المخملية.';
+      }
+
+      const thumbsWrap = document.getElementById('quizResultThumbs');
+      thumbsWrap.innerHTML = quizRecommendedIds
+        .map((id) => {
+          const p = products.find((item) => item.id === id);
+          return `<img src="${p.images[0].src}" onerror="handleImageError(this, '${p.id}', 'F6D6DE', '1F191B')" alt="${p.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-blush shadow-sm" />`;
+        })
+        .join('');
+
+      document.getElementById('quizAddBtn').onclick = () => {
+        quizRecommendedIds.forEach((id) => {
+          const p = products.find((item) => item.id === id);
+          const existing = cart.find((i) => i.id === id);
+          if (existing) existing.qty += 1;
+          else cart.push({ id: p.id, name: p.name, priceEur: p.priceEur, thumb: p.images[0].src, qty: 1 });
+        });
+        updateCartUI();
+        showToast('تمت إضافة توصيتك الخاصة إلى السلة ✨');
+        openCart();
+      };
+    }
+
+    function resetQuiz() {
+      quizAnswers = { goal: null, extra: null };
+      document.getElementById('quizStep1').classList.remove('hidden');
+      document.getElementById('quizStep2').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizStepLabel').textContent = 'السؤال 1 من 2';
+      document.getElementById('quizProgressPct').textContent = '50%';
+      document.getElementById('quizProgressBar').style.width = '50%';
+    }
+
+    // Cart Functions
+    const cartBadge = document.getElementById('cartBadge');
+    const drawerCount = document.getElementById('drawerCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotal = document.getElementById('cartTotal');
+    const freeShippingNote = document.getElementById('freeShippingNote');
+    const freeShippingBar = document.getElementById('freeShippingBar');
+    const shippingPctLabel = document.getElementById('shippingPctLabel');
+<!-- ... existing code ... -->
+      cartTotal.textContent = formatPrice(totalEur);
+
+      const freeTargetEur = 50;
+      const pct = Math.min(100, Math.round((totalEur / freeTargetEur) * 100));
+      if (freeShippingBar) {
+        freeShippingBar.style.width = `${pct}%`;
+        freeShippingBar.classList.toggle('bg-emerald-500', totalEur >= freeTargetEur);
+        freeShippingBar.classList.toggle('bg-blush-deep', totalEur < freeTargetEur);
+      }
+      if (shippingPctLabel) {
+        shippingPctLabel.textContent = `${pct}%`;
+        shippingPctLabel.className = totalEur >= freeTargetEur ? 'font-extrabold text-emerald-700' : 'font-extrabold text-blush-deep';
+      }
+
+      if (totalEur >= freeTargetEur) {
+        freeShippingNote.textContent = 'مبروك! حصلتِ على شحن مجاني 🎉';
+        freeShippingNote.className = 'font-bold text-emerald-700';
+      } else if (totalEur > 0) {
+        freeShippingNote.textContent = `باقي لك ${formatPrice(freeTargetEur - totalEur)} للشحن المجاني!`;
+        freeShippingNote.className = 'font-semibold text-ink';
+      } else {
+        freeShippingNote.textContent = `شحن مجاني للطلبات فوق ${formatPrice(freeTargetEur)}`;
+        freeShippingNote.className = 'font-semibold text-muted';
+      }
+<!-- ... existing code ... -->
+    // Intersection Observer for Reveal Animations
+    function observeReveals() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // Sticky Bottom Add-to-Cart Bar visibility on scroll
+    function setupStickyBar() {
+      const stickyBar = document.getElementById('stickyCartBar');
+      if (!stickyBar) return;
+      window.addEventListener(
+        'scroll',
+        () => {
+          const shouldShow = window.scrollY > 560;
+          stickyBar.classList.toggle('visible', shouldShow);
+        },
+        { passive: true }
+      );
+    }
+
+    // Initialize on load
+    window.onload = function () {
+      renderProductGalleries();
+      renderBundleBuilder();
+      updateCartUI();
+      syncBeforeAfterWidth();
+      setupStickyBar();
+      observeReveals();
+    };
+  </script>
+</body>
+</html>
