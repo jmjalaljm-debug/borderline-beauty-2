@@ -1048,10 +1048,11 @@
 
   <!-- Clean Floating WhatsApp Button (Bottom Right) -->
   <a
+    id="floatingContact"
     href="mailto:info@theborderlinebeauty.com"
     target="_blank"
     rel="noopener noreferrer"
-    class="btn-micro fixed bottom-24 left-4 sm:left-auto sm:right-4 sm:bottom-4 z-30 w-12 h-12 rounded-full bg-ink text-white shadow-lg hover:bg-blush-deep flex items-center justify-center"
+    class="btn-micro fixed bottom-24 left-4 sm:left-auto sm:right-4 sm:bottom-4 z-30 w-12 h-12 rounded-full bg-ink text-white shadow-lg hover:bg-blush-deep flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
     aria-label="مراسلة Borderline Beauty بالبريد الإلكتروني"
   >
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
@@ -1170,6 +1171,17 @@
       updateCartUI();
       showToast(currency === 'EUR' ? 'تم التبديل إلى اليورو (€)' : 'تم التبديل إلى الريال السعودي (ر.س)');
     }
+
+    const floatingContact = document.getElementById('floatingContact');
+    function updateFloatingContact() {
+      if (!floatingContact) return;
+      const show = window.scrollY > Math.min(720, window.innerHeight * 0.85);
+      floatingContact.classList.toggle('opacity-0', !show);
+      floatingContact.classList.toggle('pointer-events-none', !show);
+      floatingContact.classList.toggle('translate-y-3', !show);
+    }
+    window.addEventListener('scroll', updateFloatingContact, { passive: true });
+    updateFloatingContact();
 
     let toastTimer = null;
     function showToast(message) {
