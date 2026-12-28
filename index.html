@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Borderline Beauty | بوردرلاين بيوتي — حماية معدنية فاخرة</title>
+  <meta name="description" content="مفهوم تجريبي لتطوير تجربة متجر Borderline Beauty: منتجات منظمة، باقة مقترحة، واختبار سريع لاختيار الروتين." />
+  <meta name="theme-color" content="#FDF0F3" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +24,8 @@
             alabaster: '#FDF9FA',
             blush: '#F6D6DE',
             'blush-soft': '#FDF0F3',
-            'blush-deep': '#D87A96',
-            muted: '#6B5E62',
+            'blush-deep': '#C45D7E',
+            muted: '#5F5156',
             line: '#EFE3E7',
           },
           fontFamily: {
@@ -260,6 +262,22 @@
       opacity: 1;
       pointer-events: auto;
     }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(196, 93, 126, 0.45);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .btn-micro, #stickyCartBar, #toast { transition: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body class="bg-alabaster text-ink antialiased selection:bg-blush selection:text-ink">
@@ -267,7 +285,7 @@
   <!-- Top Free Shipping Announcement Banner -->
   <div class="bg-ink text-white text-xs sm:text-sm py-2 px-4 text-center">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-4">
-      <span id="topShippingText" class="font-semibold">شحن مجاني للطلبات فوق €50 ✨</span>
+      <span id="topShippingText" class="font-semibold">شحن مجاني للطلبات فوق 200 ر.س ✨</span>
       <div class="w-40 sm:w-48 h-1.5 bg-white/20 rounded-full overflow-hidden">
         <div id="topShippingBar" class="shipping-bar-fill h-full bg-blush-deep rounded-full" style="width: 0%;"></div>
       </div>
@@ -302,7 +320,7 @@
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-muted">
         <a href="#products" class="hover:text-ink transition-colors">المنتجات</a>
-        <a href="#bundle" class="hover:text-ink transition-colors">باقتك بخصم 15%</a>
+        <a href="#bundle" class="hover:text-ink transition-colors">باقة مقترحة</a>
         <a href="#quiz" class="hover:text-ink transition-colors">اختبار الروتين</a>
         <a href="#before-after" class="hover:text-ink transition-colors">قبل وبعد</a>
         <a href="#reviews" class="hover:text-ink transition-colors">آراء العميلات</a>
@@ -317,7 +335,7 @@
           class="btn-micro px-3 py-1.5 rounded-full bg-blush-soft border border-blush text-xs font-extrabold text-ink hover:border-blush-deep flex items-center gap-1.5"
           aria-label="تبديل العملة"
         >
-          <span id="currencyLabel">€ EUR</span>
+          <span id="currencyLabel">ر.س SAR</span>
           <span class="text-blush-deep text-[10px]">⇄</span>
         </button>
 
@@ -361,7 +379,7 @@
       </div>
       <nav class="flex flex-col gap-1.5 py-5 text-sm font-bold text-ink">
         <a href="#products" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">المتجر الرسمي</a>
-        <a href="#bundle" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">كوّني روتينك بخصم 15%</a>
+        <a href="#bundle" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">كوّني روتينك</a>
         <a href="#quiz" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">اختبار الروتين السريع</a>
         <a href="#before-after" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">قبل وبعد</a>
         <a href="#features" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">التركيبة المعدنية</a>
@@ -384,6 +402,11 @@
     <section class="relative overflow-hidden bg-gradient-to-b from-blush-soft via-white to-alabaster pt-8 pb-14 sm:py-16 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div class="text-center lg:text-right order-2 lg:order-1">
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-white text-[11px] font-extrabold shadow-sm">
+              مفهوم تصميم تجريبي لتطوير تجربة المتجر
+            </span>
+          </div>
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-blush text-xs font-extrabold text-blush-deep shadow-sm mb-4">
             <span>الأكثر مبيعاً</span>
             <span>•</span>
@@ -400,9 +423,8 @@
 
           <!-- Hero Pricing -->
           <div class="flex items-baseline justify-center lg:justify-start gap-3 mb-6">
-            <span class="product-price text-2xl sm:text-3xl font-black text-ink" data-eur="11.19">€11.19</span>
-            <span class="product-old-price text-sm sm:text-base text-muted line-through" data-eur="18.65">€18.65</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-blush text-ink text-xs font-extrabold">خصم 40%</span>
+            <span class="product-price text-2xl sm:text-3xl font-black text-ink" data-sar="45">45 ر.س</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blush text-ink text-xs font-extrabold">SPF 15</span>
           </div>
 
           <!-- Hero CTAs -->
@@ -424,9 +446,9 @@
 
           <!-- Trust Badges -->
           <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-bold text-muted">
-            <span class="flex items-center gap-1.5"><span class="text-blush-deep">★</span> تقييم 5.0/5</span>
-            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> تركيبة نباتية 100%</span>
-            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> شحن مجاني فوق €50</span>
+            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> مصمم لأجواء الخليج</span>
+            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> تركيبة معدنية نباتية</span>
+            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> شحن مجاني فوق 200 ر.س</span>
           </div>
         </div>
 
@@ -448,7 +470,7 @@
                 <div class="text-xs font-extrabold text-ink">قلوس لماع بحماية معدنية</div>
                 <div class="text-[11px] text-muted">15 مل • لمعة وردية فاخرة</div>
               </div>
-              <span class="product-price text-sm font-black text-blush-deep" data-eur="11.19">€11.19</span>
+              <span class="product-price text-sm font-black text-blush-deep" data-sar="45">45 ر.س</span>
             </div>
           </div>
         </div>
@@ -459,10 +481,10 @@
     <section id="products" class="py-14 sm:py-20 bg-alabaster">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
-          <span class="text-xs font-extrabold text-blush-deep tracking-widest uppercase">المتجر الرسمي</span>
+          <span class="text-xs font-extrabold text-blush-deep tracking-widest uppercase">تشكيلة مختارة للعرض</span>
           <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1.5">منتجات Borderline Beauty</h2>
           <p class="text-sm sm:text-base text-muted mt-2">
-            اسحبي الصور يميناً أو يساراً، أو اضغطي للتكبير الكامل (Lightbox).
+            ثلاثة منتجات أساسية مرتبة بصور واضحة ووصف مختصر وزر شراء مباشر. اسحبي الصور أو اضغطي للتكبير.
           </p>
         </div>
 
@@ -470,16 +492,16 @@
       </div>
     </section>
 
-    <!-- 4. Build Your Bundle Section (كوّني روتينك بخصم 15%) -->
+    <!-- 4. Build Your Bundle Section (كوّني روتينك) -->
     <section id="bundle" class="py-14 sm:py-20 bg-white border-t border-line">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-10 reveal">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-soft border border-blush text-xs font-extrabold text-blush-deep mb-3">
-            <span>وفر 15% تلقائياً</span>
+            <span>فكرة باقة مقترحة للمتجر</span>
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-ink">كوّني روتينك بخصم 15%</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-ink">كوّني روتينك</h2>
           <p class="text-sm sm:text-base text-muted mt-2">
-            اختاري منتجين أو أكثر لتفعيل خصم الباقة الفوري وإضافتها للسلة بضغطة واحدة.
+            مثال تفاعلي لباقة يمكن تنفيذها داخل Shopify: اختاري منتجين أو أكثر، وشاهدي المجموع والتوفير قبل الإضافة للسلة.
           </p>
         </div>
 
@@ -492,9 +514,9 @@
               <span id="bundleDiscountBadge" class="mr-2 inline-block bg-blush-deep text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">خصم 15% مفعّل</span>
             </div>
             <div class="flex items-baseline justify-center sm:justify-start gap-2.5">
-              <span id="bundleFinalPrice" class="text-2xl sm:text-3xl font-black text-ink">€31.92</span>
-              <span id="bundleOriginalPrice" class="text-sm text-muted line-through">€37.55</span>
-              <span id="bundleSavingsText" class="text-xs font-bold text-emerald-700">وفرتِ €5.63</span>
+              <span id="bundleFinalPrice" class="text-2xl sm:text-3xl font-black text-ink">128.35 ر.س</span>
+              <span id="bundleOriginalPrice" class="text-sm text-muted line-through">151 ر.س</span>
+              <span id="bundleSavingsText" class="text-xs font-bold text-emerald-700">وفرتِ 22.65 ر.س</span>
             </div>
           </div>
 
@@ -534,7 +556,7 @@
 
           <div id="quizStep1">
             <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-5 text-center">ما هو أكثر ما يهمك في روتينك اليومي؟</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
                 type="button"
                 onclick="answerQuizStep1('sun')"
@@ -544,6 +566,17 @@
                 <div>
                   <div class="text-sm font-extrabold text-ink">حماية عالية من الشمس</div>
                   <div class="text-xs text-muted">تجديد سريع بدون أثر أبيض</div>
+                </div>
+              </button>
+              <button
+                type="button"
+                onclick="answerQuizStep1('both')"
+                class="btn-micro p-4 rounded-2xl border-2 border-line hover:border-blush-deep bg-alabaster text-right flex items-center gap-3"
+              >
+                <span class="w-10 h-10 rounded-xl bg-white border border-blush text-blush-deep flex items-center justify-center shrink-0 text-lg">💗</span>
+                <div>
+                  <div class="text-sm font-extrabold text-ink">الحماية والإشراقة معاً</div>
+                  <div class="text-xs text-muted">روتين متكامل للوجه والشفاه</div>
                 </div>
               </button>
               <button
@@ -686,7 +719,7 @@
               <div class="w-10 h-10 rounded-xl bg-blush-soft text-blush-deep flex items-center justify-center shrink-0 text-lg">✨</div>
               <div>
                 <div class="text-sm font-extrabold text-ink">بدون أثر أبيض</div>
-                <div class="text-xs text-muted">شفاف تماماً ومناسب لجميع ألوان البشرة</div>
+                <div class="text-xs text-muted">مصمم ليندمج بدون أثر أبيض واضح</div>
               </div>
             </div>
             <div class="bg-alabaster border border-line rounded-2xl p-4 flex items-center gap-3.5">
@@ -718,7 +751,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
           <div class="bg-white rounded-3xl border border-line p-6">
             <div class="w-11 h-11 rounded-2xl bg-blush-soft text-blush-deep flex items-center justify-center font-black text-lg mb-4">01</div>
-            <h3 class="font-extrabold text-base text-ink mb-1.5">معادن نقية 100%</h3>
+            <h3 class="font-extrabold text-base text-ink mb-1.5">حماية معدنية</h3>
             <p class="text-xs sm:text-sm text-muted leading-relaxed">حماية واسعة الطيف لطيفة على البشرة الحساسة والمعرضة للاحمرار.</p>
           </div>
           <div class="bg-white rounded-3xl border border-line p-6">
@@ -734,7 +767,7 @@
           <div class="bg-white rounded-3xl border border-line p-6">
             <div class="w-11 h-11 rounded-2xl bg-blush-soft text-blush-deep flex items-center justify-center font-black text-lg mb-4">04</div>
             <h3 class="font-extrabold text-base text-ink mb-1.5">نباتية ومفحوصة جلدياً</h3>
-            <p class="text-xs sm:text-sm text-muted leading-relaxed">خالية من العطور الثقيلة والمواد المهيجة لضمان راحة يومية.</p>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">تركيبة لطيفة مصممة للاستخدام اليومي وإعادة التجديد بسهولة.</p>
           </div>
         </div>
       </div>
@@ -746,29 +779,29 @@
         <div class="text-center mb-10 reveal">
           <div class="text-blush-deep text-lg mb-1">★★★★★</div>
           <h2 class="text-2xl sm:text-3xl font-black text-ink">آراء عميلاتنا</h2>
-          <p class="text-sm text-muted mt-1">تقييم 5.0 من 5 بناءً على تجارب حقيقية لعميلاتنا</p>
+          <p class="text-sm text-muted mt-1">أمثلة مؤقتة لعرض شكل القسم، وتُستبدل بآراء العميلات الحقيقية من المتجر عند التنفيذ</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
             <div class="text-blush-deep text-sm mb-2">★★★★★</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
-              «أفضل واقي شمس ستيك جربته! يندمج فوراً وما يترك أي أثر أبيض حتى مع حرارة الظهر.»
+              مكان مخصص لرأي حقيقي عن سهولة دمج واقي الشمس وتجديده خلال اليوم.
             </p>
-            <div class="text-xs font-bold text-muted">— نورة العتيبي، الرياض</div>
+            <div class="text-xs font-bold text-muted">مثال مؤقت — يُستبدل باسم العميلة وتقييمها الحقيقي</div>
           </div>
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
             <div class="text-blush-deep text-sm mb-2">★★★★★</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
-              «قلوس Saudi Siren يجنن! لمعة ناعمة وترطيب يدوم ساعات والأحلى وجود حماية SPF 15.»
+              مكان مخصص لرأي حقيقي عن لمعة Saudi Siren وترطيبه وحماية SPF 15.
             </p>
-            <div class="text-xs font-bold text-muted">— سارة القحطاني، جدة</div>
+            <div class="text-xs font-bold text-muted">مثال مؤقت — يُستبدل باسم العميلة وتقييمها الحقيقي</div>
           </div>
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
             <div class="text-blush-deep text-sm mb-2">★★★★★</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
-              «ربطة العناية المخملية ناعمة جداً وثابتة، والباقة بخصم 15% كانت صفقة ممتازة.»
+              مكان مخصص لرأي حقيقي عن ربطة العناية أو تجربة شراء الباقة.
             </p>
-            <div class="text-xs font-bold text-muted">— مريم الدوسري، الخبر</div>
+            <div class="text-xs font-bold text-muted">مثال مؤقت — يُستبدل باسم العميلة وتقييمها الحقيقي</div>
           </div>
         </div>
       </div>
@@ -787,11 +820,17 @@
         <div class="text-xs font-bold text-muted pt-1">
           © 2026 Borderline Beauty. جميع الحقوق محفوظة.
         </div>
+        <p class="text-xs leading-relaxed text-muted bg-white/70 border border-blush rounded-2xl p-3.5">
+          هذا مفهوم تصميم تجريبي لعرض اتجاه تطوير تجربة المتجر، وليس المتجر الرسمي أو نسخة نهائية. الأسعار والمنتجات المعروضة للتوضيح، والآراء أمثلة مؤقتة، ولم تُضف فيديوهات البراند أو صفحات المنتجات والسياسات الكاملة. عند التنفيذ تُطابق كل البيانات مع المتجر الرسمي وتُبنى التجربة داخل Shopify.
+        </p>
+        <a href="https://theborderlinebeauty.com/" target="_blank" rel="noopener noreferrer" class="inline-flex text-xs font-extrabold text-blush-deep underline underline-offset-4">
+          زيارة المتجر الرسمي الحالي
+        </a>
       </div>
 
       <div class="lg:col-span-7 bg-white rounded-3xl border border-line p-6 shadow-sm">
         <h3 class="font-extrabold text-base text-ink mb-1">اشتركي في نشرة العروض والمنتجات الجديدة</h3>
-        <p class="text-xs text-muted mb-4">احصلي على أولوية الوصول للإصدارات المحدودة والعروض الخاصة.</p>
+        <p class="text-xs text-muted mb-4">مثال على قسم النشرة البريدية داخل المفهوم؛ لا يتم إرسال أو حفظ أي بريد في هذه النسخة التجريبية.</p>
         <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
           <input
             id="newsletterEmail"
@@ -840,7 +879,7 @@
     <div class="p-5 border-t border-line bg-alabaster space-y-3.5">
       <div class="bg-white border border-line rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <p id="freeShippingNote" class="font-bold text-muted">شحن مجاني للطلبات فوق €50</p>
+          <p id="freeShippingNote" class="font-bold text-muted">شحن مجاني للطلبات فوق 200 ر.س</p>
           <span id="shippingPctLabel" class="font-extrabold text-blush-deep">0%</span>
         </div>
         <div class="w-full h-2 bg-blush-soft rounded-full overflow-hidden">
@@ -850,7 +889,7 @@
 
       <div class="flex items-center justify-between text-sm">
         <span class="text-muted font-semibold">المجموع الفرعي</span>
-        <span id="cartTotal" class="text-xl font-black text-ink">€0.00</span>
+        <span id="cartTotal" class="text-xl font-black text-ink">0 ر.س</span>
       </div>
 
       <button
@@ -859,7 +898,7 @@
         onclick="handleCheckout()"
         class="btn-micro w-full bg-ink text-white hover:bg-ink/90 font-bold text-sm py-3.5 rounded-2xl shadow-lg shadow-ink/10"
       >
-        إتمام الطلب
+        معاينة إتمام الطلب
       </button>
     </div>
   </aside>
@@ -878,7 +917,7 @@
     >
       ✕
     </button>
-    <div id="lightboxCounter" class="absolute top-5 right-5 text-white/90 text-xs font-bold bg-white/15 px-3 py-1.5 rounded-full">
+    <div id="lightboxCounter" dir="ltr" class="ltr-num absolute top-5 right-5 text-white/90 text-xs font-bold bg-white/15 px-3 py-1.5 rounded-full">
       1 / 1
     </div>
     <button
@@ -911,16 +950,16 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed top-20 left-1/2 z-[80] bg-ink text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2 whitespace-nowrap"
+    class="fixed top-20 left-1/2 z-[80] w-[calc(100%-2rem)] max-w-md bg-ink text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl flex items-center justify-center gap-2 text-center"
   >
     <span class="w-2 h-2 rounded-full bg-blush-deep"></span>
-    <span id="toastMessage">تمت الإضافة إلى السلة</span>
+    <span id="toastMessage">تمت الإضافة إلى سلة العرض</span>
   </div>
 
   <!-- Sticky Bottom Add-to-Cart Bar -->
   <div
     id="stickyCartBar"
-    class="fixed bottom-4 left-20 right-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md z-30 bg-white/95 backdrop-blur-md border border-line rounded-2xl shadow-2xl shadow-ink/10 px-3.5 py-2.5 flex items-center justify-between gap-3"
+    class="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md z-30 bg-white/95 backdrop-blur-md border border-line rounded-2xl shadow-2xl shadow-ink/10 px-3.5 py-2.5 flex items-center justify-between gap-3"
   >
     <div class="flex items-center gap-2.5 min-w-0">
       <img
@@ -931,7 +970,7 @@
       />
       <div class="min-w-0">
         <div class="text-xs font-extrabold text-ink truncate">واقي شمس ستيك SPF 50</div>
-        <div id="stickyBarPrice" class="text-[11px] font-bold text-blush-deep">€18.90</div>
+        <div id="stickyBarPrice" class="text-[11px] font-bold text-blush-deep">76 ر.س</div>
       </div>
     </div>
     <button
@@ -945,35 +984,23 @@
 
   <!-- Clean Floating WhatsApp Button (Bottom Right) -->
   <a
-    href="https://wa.me/966500000000"
+    href="mailto:info@theborderlinebeauty.com"
     target="_blank"
     rel="noopener noreferrer"
-    class="btn-micro fixed bottom-4 right-4 z-30 w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg hover:bg-emerald-600 flex items-center justify-center"
-    aria-label="تواصلي عبر واتساب"
+    class="btn-micro fixed bottom-24 right-4 sm:bottom-4 z-30 w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg hover:bg-emerald-600 flex items-center justify-center"
+    aria-label="مراسلة Borderline Beauty بالبريد الإلكتروني"
   >
     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6a11 11 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.6.1 2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z" />
     </svg>
   </a>
 
-  <!-- Clean Floating Chat Button (Bottom Left) -->
-  <button
-    type="button"
-    onclick="showToast('فريق دعم Borderline Beauty جاهز لمساعدتك عبر واتساب 💗')"
-    class="btn-micro fixed bottom-4 left-4 z-30 px-4 py-3 rounded-full bg-ink text-white text-xs font-bold shadow-lg hover:bg-ink/90 flex items-center gap-1.5"
-  >
-    <span>دردشة</span>
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 2.5-2.5H18a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5A3 3 0 0 0 4 17v3Z" />
-    </svg>
-  </button>
-
   <script>
     const SAR_RATE = 4.05;
-    const FREE_SHIPPING_EUR = 50;
+    const FREE_SHIPPING_SAR = 200;
     const BUNDLE_DISCOUNT_RATE = 0.15;
 
-    let currency = 'EUR';
+    let currency = 'SAR';
     let cart = [];
     const galleryState = { gloss: 0, stick: 0, headband: 0 };
     const bundleSelection = new Set(['gloss', 'stick', 'headband']);
@@ -988,11 +1015,9 @@
         badge: 'الأكثر مبيعاً',
         name: 'قلوس لماع بحماية معدنية SPF 15 — Saudi Siren',
         size: '15 مل / 0.8 أونصة سائلة',
-        priceEur: 11.19,
-        oldPriceEur: 18.65,
-        rating: '5.0',
-        reviews: 32,
+        priceSar: 45,
         description: 'ملمع شفاه فاخر بتركيبة معدنية مرطبة يمنحك لمعة زجاجية ناعمة وحماية يومية من أشعة الشمس SPF 15 بدون أي لزوجة.',
+        detail: 'درجة Saudi Siren الوردية تمنح الشفاه لمعة زجاجية وترطيباً يومياً مع حماية معدنية SPF 15، بحجم عملي للحقيبة وإعادة التطبيق خلال اليوم.',
         images: [
           'https://theborderlinebeauty.com/cdn/shop/files/LVK_3891square_1080x.jpg?v=1785046779',
           'https://theborderlinebeauty.com/cdn/shop/files/lipgloss17_1080x.jpg?v=1784976443',
@@ -1011,11 +1036,9 @@
         badge: 'حماية عالية SPF 50',
         name: 'واقي شمس معدني ستيك SPF 50',
         size: '23 جم / 0.8 أونصة سائلة',
-        priceEur: 18.90,
-        oldPriceEur: 27.11,
-        rating: '5.0',
-        reviews: 48,
-        description: 'واقي شمس معدني 100% بتصميم ستيك عملي، نباتي ومناسب للبشرة الحساسة. ينساب بسهولة ويترك إشراقة صحية بدون أي أثر أبيض.',
+        priceSar: 76,
+        description: 'واقي شمس معدني بتصميم ستيك عملي، نباتي ومناسب للبشرة الحساسة. ينساب بسهولة ويترك إشراقة صحية بدون أثر أبيض واضح.',
+        detail: 'تصميم الستيك يجعل التجديد سريعاً فوق المكياج أو أثناء التنقل، مع حماية SPF 50 وملمس خفيف مصمم لأجواء الخليج.',
         images: [
           'https://theborderlinebeauty.com/cdn/shop/files/sunstick-box_1080x.jpg?v=1783508805',
           'https://theborderlinebeauty.com/cdn/shop/files/sunstick22_1080x.jpg?v=1784136543',
@@ -1035,11 +1058,9 @@
         badge: 'أساسي للروتين',
         name: 'ربطة العناية المخملية',
         size: 'مقاس مرن قابل للتعديل',
-        priceEur: 7.46,
-        oldPriceEur: 11.20,
-        rating: '5.0',
-        reviews: 19,
+        priceSar: 30,
         description: 'ربطة شعر مخملية فائقة النعومة بتطريز شعار Borderline Beauty، مثالية لتثبيت الشعر أثناء روتين العناية بالبشرة والمكياج.',
+        detail: 'إكسسوار عملي يكمّل روتين العناية والمكياج، بمقاس مرن وخامة مخملية ناعمة تحمل هوية Borderline Beauty.',
         images: [
           'https://theborderlinebeauty.com/cdn/shop/files/Headband22_1080x.jpg?v=1784135986',
           'https://theborderlinebeauty.com/cdn/shop/files/LVK_7447_copy_square_1080x.jpg?v=1744449037',
@@ -1060,25 +1081,23 @@
       img.src = `https://placehold.co/800x800/${bgHex}/${textHex}?text=${encodeURIComponent(label || 'Borderline')}`;
     }
 
-    function formatPrice(eurAmount) {
-      const safeAmount = Number.isFinite(eurAmount) ? eurAmount : 0;
-      if (currency === 'SAR') {
-        return `${(safeAmount * SAR_RATE).toFixed(2)} ر.س`;
+    function formatPrice(sarAmount) {
+      const safeAmount = Number.isFinite(sarAmount) ? sarAmount : 0;
+      if (currency === 'EUR') {
+        return `€${(safeAmount / SAR_RATE).toFixed(2)}`;
       }
-      return `€${safeAmount.toFixed(2)}`;
+      const rounded = Math.round(safeAmount * 100) / 100;
+      return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(2)} ر.س`;
     }
 
     function toggleCurrency() {
       currency = currency === 'EUR' ? 'SAR' : 'EUR';
       document.getElementById('currencyLabel').textContent = currency === 'EUR' ? '€ EUR' : 'ر.س SAR';
       document.querySelectorAll('.product-price').forEach((el) => {
-        el.textContent = formatPrice(parseFloat(el.dataset.eur));
-      });
-      document.querySelectorAll('.product-old-price').forEach((el) => {
-        el.textContent = formatPrice(parseFloat(el.dataset.eur));
+        el.textContent = formatPrice(parseFloat(el.dataset.sar));
       });
       const stickyPrice = document.getElementById('stickyBarPrice');
-      if (stickyPrice) stickyPrice.textContent = formatPrice(18.90);
+      if (stickyPrice) stickyPrice.textContent = formatPrice(76);
 
       renderBundleBuilder();
       updateCartUI();
@@ -1112,7 +1131,6 @@
       if (!container) return;
 
       container.innerHTML = products.map((p) => {
-        const discountPct = p.oldPriceEur ? Math.round((1 - p.priceEur / p.oldPriceEur) * 100) : 0;
         const progressPct = (1 / p.images.length) * 100;
 
         return `
@@ -1129,12 +1147,13 @@
                     src="${p.images[0]}"
                     onerror="handleImageError(this, '${p.id}', 'F6D6DE', '1F191B')"
                     alt="${p.name}"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover" loading="lazy" decoding="async"
                   />
 
                   <div
                     id="counter-${p.id}"
-                    class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-ink/75 backdrop-blur-xs text-white text-xs font-bold"
+                    dir="ltr"
+                    class="ltr-num absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-ink/75 backdrop-blur-xs text-white text-xs font-bold"
                   >
                     1 / ${p.images.length}
                   </div>
@@ -1197,8 +1216,7 @@
                   <span class="text-line">•</span>
                   <span class="flex items-center gap-1 text-ink">
                     <span class="text-blush-deep">★★★★★</span>
-                    <span>${p.rating}</span>
-                    <span class="text-muted">(${p.reviews} تقييم)</span>
+                    <span class="text-muted">قسم آراء العميلات</span>
                   </span>
                 </div>
 
@@ -1214,18 +1232,18 @@
                   الحجم: ${p.size}
                 </div>
 
+                <details class="group bg-alabaster border border-line rounded-2xl px-4 py-3">
+                  <summary class="cursor-pointer text-sm font-extrabold text-ink list-none flex items-center justify-between">
+                    <span>لماذا ستحبينه؟</span>
+                    <span class="text-blush-deep transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <p class="text-xs sm:text-sm text-muted leading-relaxed pt-2">${p.detail}</p>
+                </details>
+
                 <div class="flex items-baseline gap-3 pt-1">
-                  <span class="product-price text-2xl sm:text-3xl font-black text-ink" data-eur="${p.priceEur}">
-                    ${formatPrice(p.priceEur)}
+                  <span class="product-price text-2xl sm:text-3xl font-black text-ink" data-sar="${p.priceSar}">
+                    ${formatPrice(p.priceSar)}
                   </span>
-                  ${p.oldPriceEur ? `
-                    <span class="product-old-price text-sm sm:text-base text-muted line-through" data-eur="${p.oldPriceEur}">
-                      ${formatPrice(p.oldPriceEur)}
-                    </span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blush-soft text-blush-deep text-xs font-extrabold">
-                      خصم ${discountPct}%
-                    </span>
-                  ` : ''}
                 </div>
 
                 <div class="pt-2">
@@ -1345,7 +1363,7 @@
           <button
             type="button"
             onclick="toggleBundleItem('${p.id}')"
-            class="bundle-card ${isSelected ? 'selected' : ''} text-right bg-white rounded-3xl border-2 border-line p-4 flex items-center gap-3.5 focus:outline-none"
+            aria-pressed="${isSelected}" class="bundle-card ${isSelected ? 'selected' : ''} text-right bg-white rounded-3xl border-2 border-line p-4 flex items-center gap-3.5 focus:outline-none"
           >
             <div class="w-16 h-16 rounded-2xl overflow-hidden bg-blush-soft border border-line shrink-0">
               <img
@@ -1357,7 +1375,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-xs sm:text-sm font-extrabold text-ink line-clamp-2 leading-snug">${p.name}</div>
-              <div class="text-xs font-bold text-blush-deep mt-1">${formatPrice(p.priceEur)}</div>
+              <div class="text-xs font-bold text-blush-deep mt-1">${formatPrice(p.priceSar)}</div>
             </div>
             <div class="check-circle w-6 h-6 rounded-full border-2 border-line bg-white flex items-center justify-center shrink-0 text-xs font-bold">
               ${isSelected ? '✓' : ''}
@@ -1378,13 +1396,13 @@
     function updateBundleSummary() {
       const selected = products.filter((p) => bundleSelection.has(p.id));
       const count = selected.length;
-      const subtotalEur = selected.reduce((sum, p) => sum + p.priceEur, 0);
+      const subtotalSar = selected.reduce((sum, p) => sum + p.priceSar, 0);
       const qualifies = count >= 2;
-      const discountEur = qualifies ? subtotalEur * BUNDLE_DISCOUNT_RATE : 0;
-      const finalEur = subtotalEur - discountEur;
+      const discountSar = qualifies ? subtotalSar * BUNDLE_DISCOUNT_RATE : 0;
+      const finalSar = subtotalSar - discountSar;
 
       document.getElementById('bundleSelectedCount').textContent = count;
-      document.getElementById('bundleFinalPrice').textContent = formatPrice(finalEur);
+      document.getElementById('bundleFinalPrice').textContent = formatPrice(finalSar);
 
       const badge = document.getElementById('bundleDiscountBadge');
       if (qualifies) {
@@ -1397,9 +1415,9 @@
 
       const origEl = document.getElementById('bundleOriginalPrice');
       const savingsEl = document.getElementById('bundleSavingsText');
-      origEl.textContent = formatPrice(subtotalEur);
+      origEl.textContent = formatPrice(subtotalSar);
       origEl.classList.toggle('hidden', !qualifies);
-      savingsEl.textContent = `وفرتِ ${formatPrice(discountEur)}`;
+      savingsEl.textContent = `وفرتِ ${formatPrice(discountSar)}`;
       savingsEl.classList.toggle('hidden', !qualifies);
 
       const btn = document.getElementById('addBundleBtn');
@@ -1416,17 +1434,17 @@
       }
       const qualifies = selected.length >= 2;
       selected.forEach((p) => {
-        const unitPrice = qualifies ? Number((p.priceEur * (1 - BUNDLE_DISCOUNT_RATE)).toFixed(2)) : p.priceEur;
+        const unitPrice = qualifies ? Number((p.priceSar * (1 - BUNDLE_DISCOUNT_RATE)).toFixed(2)) : p.priceSar;
         const existing = cart.find((i) => i.id === p.id);
         if (existing) {
           existing.qty += 1;
-          existing.priceEur = unitPrice;
+          existing.priceSar = unitPrice;
         } else {
-          cart.push({ id: p.id, name: p.name, priceEur: unitPrice, thumb: p.images[0], qty: 1 });
+          cart.push({ id: p.id, name: p.name, priceSar: unitPrice, thumb: p.images[0], qty: 1 });
         }
       });
       updateCartUI();
-      showToast(qualifies ? 'تمت إضافة الباقة بخصم 15% إلى السلة 🎉' : 'تمت إضافة المنتج إلى السلة');
+      showToast(qualifies ? 'تمت إضافة الباقة المقترحة بخصم 15% إلى سلة العرض 🎉' : 'تمت إضافة المنتج إلى سلة العرض');
       openCart();
     }
 
@@ -1450,6 +1468,10 @@
         quizRecommendedIds = ['stick', 'gloss', 'headband'];
         document.getElementById('quizResultTitle').textContent = 'باقة بوردرلاين الكاملة (3 منتجات)';
         document.getElementById('quizResultDesc').textContent = 'مثالية لإطلالة متكاملة وحماية معدنية ناعمة من الشمس طوال اليوم.';
+      } else if (quizAnswers.goal === 'both') {
+        quizRecommendedIds = ['stick', 'gloss'];
+        document.getElementById('quizResultTitle').textContent = 'ثنائي الحماية والإشراقة';
+        document.getElementById('quizResultDesc').textContent = 'واقي الشمس المعدني SPF 50 مع قلوس Saudi Siren SPF 15 لروتين يومي متكامل.';
       } else if (quizAnswers.goal === 'sun') {
         quizRecommendedIds = ['stick', 'gloss'];
         document.getElementById('quizResultTitle').textContent = 'ثنائي الحماية والترطيب السريع';
@@ -1470,10 +1492,10 @@
           const p = products.find((item) => item.id === id);
           const existing = cart.find((i) => i.id === id);
           if (existing) existing.qty += 1;
-          else cart.push({ id: p.id, name: p.name, priceEur: p.priceEur, thumb: p.images[0], qty: 1 });
+          else cart.push({ id: p.id, name: p.name, priceSar: p.priceSar, thumb: p.images[0], qty: 1 });
         });
         updateCartUI();
-        showToast('تمت إضافة توصيتك الخاصة إلى السلة ✨');
+        showToast('تمت إضافة توصيتك إلى سلة العرض ✨');
         openCart();
       };
     }
@@ -1506,9 +1528,9 @@
       if (!p) return;
       const existing = cart.find((i) => i.id === productId);
       if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, name: p.name, priceEur: p.priceEur, thumb: p.images[0], qty: 1 });
+      else cart.push({ id: p.id, name: p.name, priceSar: p.priceSar, thumb: p.images[0], qty: 1 });
       updateCartUI();
-      showToast('تمت الإضافة إلى السلة ✨');
+      showToast('تمت الإضافة إلى سلة العرض ✨');
       openCart();
     }
 
@@ -1527,12 +1549,12 @@
 
     function updateCartUI() {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalEur = cart.reduce((sum, item) => sum + item.priceEur * item.qty, 0);
-      const pct = Math.min(100, Math.round((totalEur / FREE_SHIPPING_EUR) * 100));
+      const totalSar = cart.reduce((sum, item) => sum + item.priceSar * item.qty, 0);
+      const pct = Math.min(100, Math.round((totalSar / FREE_SHIPPING_SAR) * 100));
 
       document.getElementById('cartBadge').textContent = totalItems;
       document.getElementById('drawerCount').textContent = totalItems;
-      document.getElementById('cartTotal').textContent = formatPrice(totalEur);
+      document.getElementById('cartTotal').textContent = formatPrice(totalSar);
 
       const drawerBar = document.getElementById('freeShippingBar');
       const drawerNote = document.getElementById('freeShippingNote');
@@ -1544,7 +1566,7 @@
       drawerPct.textContent = `${pct}%`;
       topBar.style.width = `${pct}%`;
 
-      const unlocked = totalEur >= FREE_SHIPPING_EUR;
+      const unlocked = totalSar >= FREE_SHIPPING_SAR;
       drawerBar.classList.toggle('bg-emerald-500', unlocked);
       drawerBar.classList.toggle('bg-blush-deep', !unlocked);
       topBar.classList.toggle('bg-emerald-400', unlocked);
@@ -1554,15 +1576,15 @@
         drawerNote.textContent = 'مبروك! حصلتِ على شحن مجاني 🎉';
         drawerNote.className = 'font-bold text-emerald-700';
         topText.textContent = 'مبروك! طلبك مؤهل للشحن المجاني 🎉';
-      } else if (totalEur > 0) {
-        const rem = FREE_SHIPPING_EUR - totalEur;
+      } else if (totalSar > 0) {
+        const rem = FREE_SHIPPING_SAR - totalSar;
         drawerNote.textContent = `باقي لك ${formatPrice(rem)} للشحن المجاني!`;
         drawerNote.className = 'font-bold text-ink';
         topText.textContent = `باقي لك ${formatPrice(rem)} للشحن المجاني ✨`;
       } else {
-        drawerNote.textContent = `شحن مجاني للطلبات فوق ${formatPrice(FREE_SHIPPING_EUR)}`;
+        drawerNote.textContent = `شحن مجاني للطلبات فوق ${formatPrice(FREE_SHIPPING_SAR)}`;
         drawerNote.className = 'font-bold text-muted';
-        topText.textContent = `شحن مجاني للطلبات فوق ${formatPrice(FREE_SHIPPING_EUR)} ✨`;
+        topText.textContent = `شحن مجاني للطلبات فوق ${formatPrice(FREE_SHIPPING_SAR)} ✨`;
       }
 
       const container = document.getElementById('cartItemsContainer');
@@ -1587,7 +1609,7 @@
           />
           <div class="flex-1 min-w-0">
             <div class="text-xs font-extrabold text-ink line-clamp-2">${item.name}</div>
-            <div class="text-xs font-bold text-blush-deep mt-1">${formatPrice(item.priceEur)}</div>
+            <div class="text-xs font-bold text-blush-deep mt-1">${formatPrice(item.priceSar)}</div>
             <div class="mt-2 flex items-center gap-2">
               <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-line text-ink font-bold text-sm hover:bg-blush-soft">-</button>
               <span class="text-xs font-extrabold min-w-[20px] text-center">${item.qty}</span>
@@ -1604,15 +1626,15 @@
         showToast('أضيفي منتجاً واحداً على الأقل لإتمام الطلب');
         return;
       }
-      const totalEur = cart.reduce((sum, item) => sum + item.priceEur * item.qty, 0);
-      showToast(`تم تجهيز طلبك بقيمة ${formatPrice(totalEur)} — سنتواصل معك فوراً 💗`);
+      const totalSar = cart.reduce((sum, item) => sum + item.priceSar * item.qty, 0);
+      showToast(`هذه معاينة تجريبية بقيمة ${formatPrice(totalSar)} — عند التنفيذ يرتبط الزر بدفع Shopify الرسمي 💗`);
     }
 
     function handleNewsletterSubmit(event) {
       event.preventDefault();
       const input = document.getElementById('newsletterEmail');
       if (!input || !input.value.trim()) return;
-      showToast('تم تسجيل بريدك في نشرة Borderline Beauty ✨');
+      showToast('هذه نسخة تجريبية، ولم يتم إرسال أو حفظ بريدك ✨');
       input.value = '';
     }
 
