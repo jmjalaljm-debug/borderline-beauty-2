@@ -323,6 +323,7 @@
         <a href="#bundle" class="hover:text-ink transition-colors">باقة مقترحة</a>
         <a href="#quiz" class="hover:text-ink transition-colors">اختبار الروتين</a>
         <a href="#before-after" class="hover:text-ink transition-colors">قبل وبعد</a>
+        <a href="#ugc" class="hover:text-ink transition-colors">صور البراند</a>
         <a href="#reviews" class="hover:text-ink transition-colors">آراء العميلات</a>
       </nav>
 
@@ -383,6 +384,7 @@
         <a href="#quiz" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">اختبار الروتين السريع</a>
         <a href="#before-after" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">قبل وبعد</a>
         <a href="#features" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">التركيبة المعدنية</a>
+        <a href="#ugc" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">صور البراند</a>
         <a href="#reviews" onclick="closeMobileMenu()" class="px-3.5 py-3 rounded-xl hover:bg-blush-soft transition-colors">آراء العميلات</a>
       </nav>
     </div>
@@ -448,7 +450,7 @@
           <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-bold text-muted">
             <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> مصمم لأجواء الخليج</span>
             <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> تركيبة معدنية نباتية</span>
-            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> شحن مجاني فوق 200 ر.س</span>
+            <span class="flex items-center gap-1.5"><span class="text-blush-deep">✓</span> <span id="heroShippingText">شحن مجاني فوق 200 ر.س</span></span>
           </div>
         </div>
 
@@ -773,31 +775,93 @@
       </div>
     </section>
 
-    <!-- 7b. Customer Reviews Section -->
+
+    <!-- 7b. Brand media / UGC-style gallery from the official store -->
+    <section id="ugc" class="py-14 sm:py-20 bg-white border-t border-line overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 reveal">
+          <div class="max-w-2xl">
+            <span class="text-xs font-extrabold text-blush-deep tracking-widest uppercase">Borderline Beauty على الطبيعة</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1.5">صور الاستخدام والروتين اليومي</h2>
+            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+              معرض بصري يجمع صور البراند الرسمية بأسلوب قريب من UGC، حتى ترى العميلة المنتج أثناء الاستخدام لا كصورة عبوة فقط.
+            </p>
+          </div>
+          <a href="https://theborderlinebeauty.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-ink text-white text-sm font-bold hover:bg-blush-deep transition-colors">
+            شاهدي فيديو الواجهة الأصلي
+          </a>
+        </div>
+
+        <div class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory reveal" aria-label="معرض صور Borderline Beauty">
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://theborderlinebeauty.com/cdn/shop/files/borderlinebeauty1_1024x1024.jpg?v=1773885358" alt="استخدام منتجات Borderline Beauty في الروتين اليومي" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Borderline Beauty', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">حماية يومية بروح سعودية</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/lipgloss1.jpg?v=1782298808" alt="تطبيق قلوس Saudi Siren" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Saudi Siren', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">Saudi Siren أثناء التطبيق</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/IMG-6292_4.jpg?v=1775644653" alt="واقي الشمس المعدني ستيك في الاستخدام اليومي" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Sun Stick', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">واقي الستيك جاهز للتنقل</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://theborderlinebeauty.com/cdn/shop/files/borderlinebeauty2_1_1_1024x1024.jpg?v=1774447133" alt="صورة أسلوب حياة لمنتجات Borderline Beauty" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Borderline Beauty', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">مصمم للحركة واليوم الطويل</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/lipgloss17.jpg?v=1784976443" alt="قلوس Saudi Siren بصورة تحريرية" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Saudi Siren', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">لمعة وردية وحماية SPF 15</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/LVK_7592_copy.jpg?v=1775645122" alt="صورة تحريرية لواقي الشمس المعدني" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Sun Stick', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">حماية معدنية بلمسة خفيفة</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/Headband22.jpg?v=1784135986" alt="ربطة Borderband أثناء روتين العناية" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Borderband', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">Borderband لروتين العناية</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://cdn.shopify.com/s/files/1/0691/8298/0373/files/IMG_9745.jpg?v=1775643456" alt="صورة قريبة من UGC لربطة Borderband" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Borderband', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">تفاصيل عملية من الروتين</figcaption>
+          </figure>
+          <figure class="snap-start shrink-0 w-[78vw] max-w-[340px] sm:w-[320px]">
+            <img src="https://theborderlinebeauty.com/cdn/shop/files/borderlinebeauty2_1_1_1_1024x1024.jpg?v=1777182491" alt="صورة أسلوب حياة من Borderline Beauty" class="w-full aspect-[4/5] object-cover rounded-[1.75rem] border border-line" loading="lazy" decoding="async" onerror="handleImageError(this, 'Borderline Beauty', 'F6D6DE', '1F191B')" />
+            <figcaption class="text-xs font-bold text-muted mt-2.5">عناية شمسية تولد في السعودية</figcaption>
+          </figure>
+        </div>
+
+        <p class="text-xs leading-relaxed text-muted bg-alabaster border border-line rounded-2xl p-3.5 reveal">
+          ملاحظة للعرض التجريبي: الصور أعلاه من المتجر الرسمي وتُعرض لتوضيح اتجاه التصميم فقط. فيديو الواجهة الأصلي غير مضمّن هنا لأن ملفه الرسمي غير متاح لدينا، والزر أعلاه يفتحه في المتجر الرسمي؛ عند التنفيذ يُستخدم ملف البراند الأصلي بموافقته. لم نستخدم صور مراجعات العميلات الخاصة.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7c. Customer Reviews Section -->
     <section id="reviews" class="py-14 sm:py-20 bg-blush-soft/70 border-t border-line">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10 reveal">
-          <div class="text-blush-deep text-lg mb-1">★★★★★</div>
+          <div class="text-blush-deep text-xs font-extrabold tracking-widest mb-1">REVIEWS</div>
           <h2 class="text-2xl sm:text-3xl font-black text-ink">آراء عميلاتنا</h2>
           <p class="text-sm text-muted mt-1">أمثلة مؤقتة لعرض شكل القسم، وتُستبدل بآراء العميلات الحقيقية من المتجر عند التنفيذ</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
-            <div class="text-blush-deep text-sm mb-2">★★★★★</div>
+            <div class="text-blush-deep text-xs font-extrabold mb-2">مثال مؤقت</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
               مكان مخصص لرأي حقيقي عن سهولة دمج واقي الشمس وتجديده خلال اليوم.
             </p>
             <div class="text-xs font-bold text-muted">مثال مؤقت — يُستبدل باسم العميلة وتقييمها الحقيقي</div>
           </div>
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
-            <div class="text-blush-deep text-sm mb-2">★★★★★</div>
+            <div class="text-blush-deep text-xs font-extrabold mb-2">مثال مؤقت</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
               مكان مخصص لرأي حقيقي عن لمعة Saudi Siren وترطيبه وحماية SPF 15.
             </p>
             <div class="text-xs font-bold text-muted">مثال مؤقت — يُستبدل باسم العميلة وتقييمها الحقيقي</div>
           </div>
           <div class="bg-white rounded-3xl border border-line p-5 shadow-sm">
-            <div class="text-blush-deep text-sm mb-2">★★★★★</div>
+            <div class="text-blush-deep text-xs font-extrabold mb-2">مثال مؤقت</div>
             <p class="text-sm text-ink leading-relaxed mb-3">
               مكان مخصص لرأي حقيقي عن ربطة العناية أو تجربة شراء الباقة.
             </p>
@@ -821,7 +885,7 @@
           © 2026 Borderline Beauty. جميع الحقوق محفوظة.
         </div>
         <p class="text-xs leading-relaxed text-muted bg-white/70 border border-blush rounded-2xl p-3.5">
-          هذا مفهوم تصميم تجريبي لعرض اتجاه تطوير تجربة المتجر، وليس المتجر الرسمي أو نسخة نهائية. الأسعار والمنتجات المعروضة للتوضيح، والآراء أمثلة مؤقتة، ولم تُضف فيديوهات البراند أو صفحات المنتجات والسياسات الكاملة. عند التنفيذ تُطابق كل البيانات مع المتجر الرسمي وتُبنى التجربة داخل Shopify.
+          هذا مفهوم تصميم تجريبي لعرض اتجاه تطوير تجربة المتجر، وليس المتجر الرسمي أو نسخة نهائية. الأسعار والمنتجات المعروضة للتوضيح، والآراء أمثلة مؤقتة، الصور المعروضة مأخوذة من المتجر الرسمي لغرض عرض المفهوم فقط، ولم يُضمّن فيديو الواجهة الأصلي لأن ملفه غير متاح لدينا؛ عند التنفيذ يُستخدم ملف البراند الرسمي بموافقته. كما لم تُضف صفحات المنتجات والسياسات الكاملة. عند التنفيذ تُطابق كل البيانات مع المتجر الرسمي وتُبنى التجربة داخل Shopify.
         </p>
         <a href="https://theborderlinebeauty.com/" target="_blank" rel="noopener noreferrer" class="inline-flex text-xs font-extrabold text-blush-deep underline underline-offset-4">
           زيارة المتجر الرسمي الحالي
@@ -987,11 +1051,12 @@
     href="mailto:info@theborderlinebeauty.com"
     target="_blank"
     rel="noopener noreferrer"
-    class="btn-micro fixed bottom-24 right-4 sm:bottom-4 z-30 w-12 h-12 rounded-full bg-emerald-500 text-white shadow-lg hover:bg-emerald-600 flex items-center justify-center"
+    class="btn-micro fixed bottom-24 left-4 sm:left-auto sm:right-4 sm:bottom-4 z-30 w-12 h-12 rounded-full bg-ink text-white shadow-lg hover:bg-blush-deep flex items-center justify-center"
     aria-label="مراسلة Borderline Beauty بالبريد الإلكتروني"
   >
-    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6a11 11 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.6.1 2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z" />
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
     </svg>
   </a>
 
@@ -1098,6 +1163,8 @@
       });
       const stickyPrice = document.getElementById('stickyBarPrice');
       if (stickyPrice) stickyPrice.textContent = formatPrice(76);
+      const heroShipping = document.getElementById('heroShippingText');
+      if (heroShipping) heroShipping.textContent = `شحن مجاني فوق ${formatPrice(FREE_SHIPPING_SAR)}`;
 
       renderBundleBuilder();
       updateCartUI();
@@ -1215,8 +1282,7 @@
                   <span>Borderline Beauty</span>
                   <span class="text-line">•</span>
                   <span class="flex items-center gap-1 text-ink">
-                    <span class="text-blush-deep">★★★★★</span>
-                    <span class="text-muted">قسم آراء العميلات</span>
+                    <span class="text-muted">قسم آراء العميلات عند التنفيذ</span>
                   </span>
                 </div>
 
